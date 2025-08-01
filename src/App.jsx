@@ -9,7 +9,7 @@ function App() {
   ]
 
   const handlePayment = async (cardData)=>{
-    const response = await fetch("https://razorpay-guvi-express.vercel.app//order",{
+    const response = await fetch("https://razorpay-guvi-express.vercel.app/order",{
       method: "POST",
       body: JSON.stringify({
         amount: cardData.price,
@@ -31,7 +31,7 @@ function App() {
       "image": "https://example.com/your_logo",
       "order_id": order.id, //This is a sample Order ID. Pass the `id` obtained in the response of Step 1
       "handler": async function (response){
-        const validateResponse = await fetch("https://razorpay-guvi-express.vercel.app//order/validate",{
+        const validateResponse = await fetch("https://razorpay-guvi-express.vercel.app/order/validate",{
           method: "POST",
           body: JSON.stringify(response),
           headers: {
